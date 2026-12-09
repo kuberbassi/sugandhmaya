@@ -68,4 +68,7 @@ vercel.json             Vercel deployment configuration
 
 ## License
 
-Proprietary. See [LICENSE.md](LICENSE.md).
+GNU Affero General Public License v3.0 only. See [LICENSE.md](LICENSE.md).
+
+
+Copyright © 2026 Sugandhmaya / indiaonroaming.com. Original project source code is licensed under the [GNU Affero General Public License v3.0 only](LICENSE.md). Third-party components and assets retain their own licenses and notices.

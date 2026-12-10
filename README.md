@@ -1,6 +1,6 @@
 # Sugandhmaya Storefront
 
-Production storefront for **Sugandhmaya**, a handcrafted Indian incense brand. It combines a high-performance React shopping experience with an Express API backed by Supabase Postgres.
+Production storefront for **Sugandhmaya**, a handcrafted Indian incense brand. It combines a React shopping experience with an Express API backed by Supabase Postgres.
 
 ## Architecture & Highlights
 
@@ -9,6 +9,12 @@ Production storefront for **Sugandhmaya**, a handcrafted Indian incense brand. I
 - **Database**: Supabase Postgres with Row-Level Security (RLS) policies.
 - **Transact Emails**: Resend API for OTP verification and SendGrid for order receipts.
 - **Automated Seeding & Smoke Testing**: Idempotent seeding script (`npm run seed`) and API contract verification (`npm run check:api`).
+
+## Catalog and order lifecycle
+
+The React storefront requests the catalog through the Express API. The API reads Supabase when configured and falls back to the bundled catalog if the catalog request fails. Checkout submits customer details and selected items; the server validates product, variant and quantity against the catalog and calculates prices before writing an order to Supabase. Order persistence requires the configured database; it is not a local failover. Confirmation email is attempted after the order is saved, and an email failure does not undo the saved order.
+
+OTP requests use Resend and an in-memory five-minute code; this storage is process-local and is not a shared, durable session store across serverless instances. Catalog maintenance is performed through the database schema and seeding scripts in this repository. Do not assume an administrative dashboard or payment gateway from the storefront description alone.
 
 ## Quick Start
 

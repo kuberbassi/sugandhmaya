@@ -78,7 +78,7 @@ const Home = () => {
             </div>
         </section>
 
-        <section id="contact" className="contact-section"><div className="container contact-layout"><div><p className="eyebrow">We are here</p><h2>Let’s connect.</h2><p>Have a product question, gifting enquiry, or simply want to say hello?</p></div><div className="contact-links"><a href="mailto:ops@indiaonroaming.com">Email us <ArrowRight /></a><a href="tel:+919971055746">Call +91 99710 55746 <ArrowRight /></a></div></div></section>
+        <section id="contact" className="contact-section"><div className="container contact-layout"><div><p className="eyebrow">The project</p><h2>A ritual, imagined.</h2><p>Sugandhmaya is a product and brand showcase. Products are not currently available for purchase.</p></div><div className="contact-links"><Link to="/shop">Explore the collection <ArrowRight /></Link></div></div></section>
     </main>;
 };
 

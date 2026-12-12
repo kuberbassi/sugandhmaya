@@ -1,4 +1,3 @@
-import { ArrowUpRight, Mail, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const Footer = () => (
@@ -10,8 +9,8 @@ const Footer = () => (
                 <p>Pure, purposeful fragrance for slower mornings and sacred everyday moments.</p>
             </div>
             <div className="footer-column"><h2>Explore</h2><Link to="/shop">Shop all</Link><a href="/#collection">Collection</a><a href="/#our-promise">Our story</a><Link to="/privacy-policy">Privacy</Link></div>
-            <div className="footer-column"><h2>Connect</h2><a href="tel:+919971055746"><Phone /> +91 99710 55746</a><a href="mailto:ops@indiaonroaming.com"><Mail /> Email us</a></div>
-            <div className="footer-newsletter"><h2>Notes from Sugandhmaya</h2><p>Ritual ideas, product stories and thoughtful updates.</p><a href="mailto:ops@indiaonroaming.com?subject=Join%20Sugandhmaya" className="newsletter-link">Join our circle <ArrowUpRight /></a></div>
+            <div className="footer-column"><h2>Project</h2><span>Product showcase</span><span>Not currently for sale</span></div>
+            <div className="footer-newsletter"><h2>A study in fragrance</h2><p>A showcase of the Sugandhmaya brand and collection.</p></div>
         </div>
         <div className="container footer-bottom"><span>© {new Date().getFullYear()} Sugandhmaya</span><span>Handcrafted with intention in India</span></div>
     </footer>

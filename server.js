@@ -19,6 +19,11 @@ app.use(express.json());
 
 const apiRouter = express.Router();
 
+// Showcase mode: never accept real orders or send verification codes.
+apiRouter.post(['/send-otp', '/verify-otp', '/orders'], (req, res) => {
+    res.status(403).json({ success: false, message: 'This is a showcase and does not accept orders.' });
+});
+
 // --- API ROUTES ---
 
 apiRouter.get('/health', (req, res) => {

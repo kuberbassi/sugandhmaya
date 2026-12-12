@@ -53,8 +53,6 @@ const sendOrderConfirmationWithSendGrid = async (order) => {
     </td></tr>
     <tr><td style="padding: 30px 20px; text-align: center; font-size: 12px; color: #888;">
         <p style="margin: 0;"><strong>Visit Us:</strong> G-57, West End Mall, Janak Puri, New Delhi - 110058</p>
-        <p style="margin: 8px 0;"><strong>Call Us:</strong> +91 9971055746</p>
-        <p style="margin: 0;"><strong>Email Us:</strong> <a href="mailto:ops@indiaonroaming.com" style="color: #E5A44E; text-decoration: none; font-weight: bold;">ops@indiaonroaming.com</a></p>
     </td></tr>
     </table></body></html>`;
 

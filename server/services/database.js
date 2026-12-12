@@ -1,73 +1,47 @@
 const fallbackProducts = require('../data/catalog');
 
-const supabaseUrl = String(process.env.SUPABASE_URL || '').replace(/\/$/, '');
-const publishableKey = process.env.SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY;
-const secretKey = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
+// The showcase catalogue is public; Firestore rules deny all client writes and
+// access to any other collections. No service-account key is sent to browsers.
+const projectId = process.env.FIREBASE_PROJECT_ID || 'sugandhmaya-kuber';
+const catalogueUrl = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(projectId)}/databases/(default)/documents/products`;
+const isCatalogConfigured = () => Boolean(projectId);
+const isOrderStorageConfigured = () => false;
 
-const isCatalogConfigured = () => Boolean(supabaseUrl && publishableKey);
-const isOrderStorageConfigured = () => Boolean(supabaseUrl && secretKey);
-
-const request = async (path, { method = 'GET', body, secret = false, headers = {} } = {}) => {
-    const key = secret ? secretKey : publishableKey;
-    if (!supabaseUrl || !key) throw new Error('Supabase database is not configured.');
-
-    const response = await fetch(`${supabaseUrl}/rest/v1/${path}`, {
-        method,
-        signal: AbortSignal.timeout(10000),
-        headers: {
-            apikey: key,
-            Authorization: `Bearer ${key}`,
-            'Content-Type': 'application/json',
-            ...headers
-        },
-        body: body ? JSON.stringify(body) : undefined
-    });
-
-    if (!response.ok) {
-        const detail = await response.text();
-        throw new Error(`Supabase request failed (${response.status}): ${detail}`);
-    }
-    return response.status === 204 ? null : response.json();
+const decodeValue = value => {
+    if ('nullValue' in value) return null;
+    if ('stringValue' in value) return value.stringValue;
+    if ('booleanValue' in value) return value.booleanValue;
+    if ('integerValue' in value) return Number(value.integerValue);
+    if ('doubleValue' in value) return value.doubleValue;
+    if ('timestampValue' in value) return value.timestampValue;
+    if ('arrayValue' in value) return (value.arrayValue.values || []).map(decodeValue);
+    if ('mapValue' in value) return decodeFields(value.mapValue.fields || {});
+    throw new Error('Unsupported Firestore field type');
 };
-
-const mapProduct = product => ({
-    id: product.id,
-    name: product.name,
-    category: product.category,
-    scents: product.scents,
-    variants: product.variants,
-    description: product.description,
-    featuredImage: product.featured_image
-});
+const decodeFields = fields => Object.fromEntries(Object.entries(fields).map(([key, value]) => [key, decodeValue(value)]));
 
 const getProducts = async () => {
-    if (!isCatalogConfigured()) {
-        return { products: fallbackProducts, source: 'supabase-fallback' };
-    }
     try {
-        const rows = await request('products?select=id,name,category,scents,variants,description,featured_image&order=sort_order.asc');
-        if (!Array.isArray(rows) || !rows.length) throw new Error('Supabase catalogue returned empty or invalid data.');
-        return { products: rows.map(mapProduct), source: 'supabase' };
+        const documents = [];
+        let pageToken;
+        do {
+            const query = new URLSearchParams({ pageSize: '100' });
+            if (pageToken) query.set('pageToken', pageToken);
+            const response = await fetch(`${catalogueUrl}?${query}`, { signal: AbortSignal.timeout(10000) });
+            if (!response.ok) throw new Error(`Firestore returned ${response.status}`);
+            const page = await response.json();
+            documents.push(...(page.documents || []));
+            pageToken = page.nextPageToken;
+        } while (pageToken);
+        const products = documents.map(doc => decodeFields(doc.fields || {}))
+            .sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0))
+            .map(product => ({ id: product.id, name: product.name, category: product.category, scents: product.scents, variants: product.variants, description: product.description, featuredImage: product.featured_image }));
+        if (!products.length || products.some(product => !product.id || !Array.isArray(product.variants))) throw new Error('Invalid catalogue');
+        return { products, source: 'firestore' };
     } catch (error) {
-        console.warn(`Supabase catalogue fetch warning (${error.message}). Serving local catalogue.`);
-        return { products: fallbackProducts, source: 'supabase-fallback' };
+        console.warn(`Firestore catalogue unavailable (${error.message}); serving local catalogue.`);
+        return { products: fallbackProducts, source: 'catalog-fallback' };
     }
 };
-
-const saveOrder = async order => {
-    if (!isOrderStorageConfigured()) {
-        throw new Error('Supabase order storage is not configured.');
-    }
-    const [saved] = await request('orders?select=id,customer,items,total,order_date', {
-        method: 'POST',
-        secret: true,
-        headers: { Prefer: 'return=representation' },
-        body: order
-    });
-    return { ...saved, _id: saved.id, orderDate: saved.order_date, storage: 'supabase' };
-};
-
+const saveOrder = async () => { throw new Error('Orders are unavailable on the showcase.'); };
 module.exports = { getProducts, saveOrder, isCatalogConfigured, isOrderStorageConfigured };
-
-
-

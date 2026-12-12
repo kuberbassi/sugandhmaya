@@ -29,8 +29,8 @@ apiRouter.post(['/send-otp', '/verify-otp', '/orders'], (req, res) => {
 apiRouter.get('/health', (req, res) => {
     res.status(200).json({
         success: true,
-        database: isCatalogConfigured() ? 'connected' : 'unconfigured',
-        productSource: 'supabase',
+        database: isCatalogConfigured() ? 'configured' : 'unconfigured',
+        productSource: 'firestore',
         ordering: isOrderStorageConfigured() ? 'connected' : 'unconfigured',
         email: {
             otp: Boolean(process.env.RESEND_API_KEY && process.env.RESEND_FROM_EMAIL),
@@ -143,7 +143,7 @@ apiRouter.post('/orders', async (req, res) => {
             console.error(`CRITICAL: Order ${savedOrder._id} was saved, but confirmation email failed to send.`, emailError);
         }
 
-        res.status(201).json({ success: true, message: 'Order placed successfully!', order: savedOrder, storage: 'supabase' });
+        res.status(201).json({ success: true, message: 'Order placed successfully!', order: savedOrder, storage: 'unavailable' });
 
     } catch (error) {
         console.error("Order placement failed:", error.message);

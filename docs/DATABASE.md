@@ -1,35 +1,7 @@
-# Database & Catalogue Setup
+# Catalogue database
 
-Sugandhmaya uses Supabase Postgres for canonical product catalogue storage and persistent customer order management.
+The showcase reads the `products` collection in Cloud Firestore project `sugandhmaya-kuber` (Mumbai, `asia-south1`). The server uses public REST reads. Security rules in `firestore.rules` allow public reads of products and deny client writes and all other access. No service account key is needed to serve the catalogue.
 
-## Schema Creation
+Products were copied from Supabase with the original IDs and fields and verified against the source. Supabase was not deleted. Orders are disabled; the source contained no order records at migration. Keep historical Supabase assets for reference until independently reviewed.
 
-1. Log into your [Supabase Dashboard](https://supabase.com/dashboard).
-2. Create a new project or select an existing project.
-3. Open the **SQL Editor** and execute the contents of [`supabase/catalog.sql`](../supabase/catalog.sql).
-
-The SQL script creates:
-- `public.products` with Row-Level Security (RLS) policies allowing public read access for anonymous and authenticated users, and full access for the `service_role`.
-- `public.orders` with RLS restricted strictly to `service_role`.
-
-## Seeding the Catalogue
-
-To seed or update the catalogue data in your Supabase database from [`server/data/catalog.js`](../server/data/catalog.js):
-
-```powershell
-npm run seed
-```
-
-This populates all 6 products (Rose, Mogra, Oudh Regular, Chandan, Orchid, Oudh Premium) with their names, categories, scents, descriptions, pricing, and variant gallery image mappings.
-
-## Environment Configuration
-
-Configure the following variables in `server/.env`:
-
-```env
-SUPABASE_URL=https://your-project.supabase.co
-SUPABASE_PUBLISHABLE_KEY=your-anon-publishable-key
-SUPABASE_SECRET_KEY=your-service-role-key
-```
-
-Never expose `SUPABASE_SECRET_KEY` in frontend client code or public repositories.
+The server falls back to the bundled catalogue if Firestore is unavailable. Manage catalogue updates through authenticated Firebase tooling, and deploy rule changes using `firebase deploy --only firestore:rules --project sugandhmaya-kuber`.

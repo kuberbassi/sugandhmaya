@@ -16,10 +16,12 @@ const run = async () => {
         const products = await productsResponse.json();
         const source = productsResponse.headers.get('x-product-source');
         const covers = new Set(products.map(product => product.featuredImage));
-        if (!health.success || products.length !== 6 || covers.size !== 1 || source !== 'supabase') {
+        if (!health.success || products.length !== 6 || covers.size !== 1 || source !== 'firestore') {
             throw new Error(`API catalogue contract verification failed. Source: ${source}`);
         }
-        console.log(`API verified: ${products.length} products strictly via ${source}.`);
+        const orderResponse = await fetch(`${baseUrl}/orders`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+        if (orderResponse.status !== 403) throw new Error('Showcase must reject orders.');
+        console.log(`API verified: ${products.length} products via ${source}; orders disabled.`);
     } finally {
         server.close();
     }

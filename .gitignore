@@ -13,7 +13,6 @@ server/.env
 server/data/orders.local.json
 .vercel/
 
-supabase/.temp/
 *.log
 npm-debug.log*
 .DS_Store

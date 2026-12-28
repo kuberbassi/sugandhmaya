@@ -13,10 +13,10 @@ class AppErrorBoundary extends Component {
     render() {
         if (!this.state.error) return this.props.children;
         return <main className="error-page"><section className="error-card">
-            <img src="/media/brand/logo-mark.webp" alt="" />
+            <img src={`${import.meta.env.BASE_URL}media/brand/logo-mark.webp`} alt="" />
             <p className="eyebrow">A brief pause</p><h1>This page needs a fresh start.</h1>
             <p>Your cart is safe. Refresh to reconnect with the latest version of Sugandhmaya.</p>
-            <div className="error-actions"><button className="btn" onClick={() => window.location.reload()}>Refresh page</button><a className="text-link" href="/">Return home</a></div>
+            <div className="error-actions"><button className="btn" onClick={() => window.location.reload()}>Refresh page</button><a className="text-link" href={import.meta.env.BASE_URL}>Return home</a></div>
         </section></main>;
     }
 }

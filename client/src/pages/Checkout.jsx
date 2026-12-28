@@ -8,7 +8,7 @@ const Checkout = () => {
     if (!cart.length) return <main className="checkout-page"><PageStatus title="Your cart is empty" message="Explore the collection to add items." action={<Link className="btn" to="/shop">Explore the collection</Link>} /></main>;
     return <main className="checkout-page"><div className="checkout-layout-grid">
         <section className="checkout-form-section"><div className="form-container">
-            <Link to="/" className="checkout-heading"><img src="/media/brand/logo-mark.webp" alt="" /><h1>Collection preview</h1></Link>
+            <Link to="/" className="checkout-heading"><img src={`${import.meta.env.BASE_URL}media/brand/logo-mark.webp`} alt="" /><h1>Collection preview</h1></Link>
             <p>Sugandhmaya is a project showcase. Products are not currently for sale and no orders can be placed.</p>
             <Link className="btn" to="/shop">Continue exploring</Link>
         </div></section>

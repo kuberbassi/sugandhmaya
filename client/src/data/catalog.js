@@ -1,16 +1,18 @@
+const media = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
+
 const premiumImages = [
-    '/media/products/product-cover.webp',
-    '/media/products/product-back.webp',
-    '/media/products/incense-sticks.webp',
-    '/media/products/product-ritual.webp',
+    media('media/products/product-cover.webp'),
+    media('media/products/product-back.webp'),
+    media('media/products/incense-sticks.webp'),
+    media('media/products/product-ritual.webp'),
 ];
 
-const sharedCoverImage = '/media/products/product-cover.webp';
+const sharedCoverImage = media('media/products/product-cover.webp');
 
 const travelImages = [
-    '/media/products/ritual-lifestyle.webp',
-    '/media/products/incense-sticks.webp',
-    '/media/products/product-ritual.webp',
+    media('media/products/ritual-lifestyle.webp'),
+    media('media/products/incense-sticks.webp'),
+    media('media/products/product-ritual.webp'),
 ];
 
 const productDetails = [

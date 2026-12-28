@@ -4,7 +4,7 @@ A static product and brand showcase for an incense collection, built around a ca
 
 ## What is included
 
-- A responsive React 19 + Vite site deployed via **GitHub Pages** (`sugandhmaya.com`).
+- A responsive React 19 + Vite site deployed via **GitHub Pages** (`https://kuberbassi.github.io/sugandhmaya/`).
 - A cart and selection preview stored in browser `localStorage`.
 - A static local product catalogue (`client/src/data/catalog.js`) with zero backend, database, or API calls required.
 
@@ -30,7 +30,6 @@ npm run check       # frontend lint and production build
 ```text
 client/                    React application, media, and static catalogue
 client/src/data/catalog.js Authoritative showcase product catalogue
-client/public/CNAME        Custom domain binding for GitHub Pages
 .github/workflows/         CI and GitHub Pages deployment workflows
 docs/                      Catalogue and deployment notes
 server/                    Archived legacy Express API (kept for reference only)

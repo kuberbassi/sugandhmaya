@@ -338,7 +338,7 @@ h3 {
     min-height: 790px;
     padding-top: 124px;
     background: var(--cream);
-    background-image: linear-gradient(rgba(245, 240, 231, .95), rgba(245, 240, 231, .95)), url('/media/textures/antique-pattern.webp');
+    background-image: linear-gradient(rgba(245, 240, 231, .95), rgba(245, 240, 231, .95)), url('/sugandhmaya/media/textures/antique-pattern.webp');
     background-size: auto, 700px
 }
 
@@ -1018,7 +1018,7 @@ h3 {
     content: "";
     position: absolute;
     inset: 0;
-    background: url('/media/textures/antique-pattern.webp') center/700px;
+    background: url('/sugandhmaya/media/textures/antique-pattern.webp') center/700px;
     opacity: .08
 }
 

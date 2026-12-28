@@ -30,7 +30,7 @@ apiRouter.get('/health', (req, res) => {
     res.status(200).json({
         success: true,
         database: isCatalogConfigured() ? 'configured' : 'unconfigured',
-        productSource: 'firestore',
+        productSource: 'catalog-local',
         ordering: isOrderStorageConfigured() ? 'connected' : 'unconfigured',
         email: {
             otp: Boolean(process.env.RESEND_API_KEY && process.env.RESEND_FROM_EMAIL),

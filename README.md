@@ -1,48 +1,42 @@
 # Sugandhmaya
 
-A product and brand showcase for an incense collection, built around a calm browsing experience. Explore the collection, view product details, and add items to a local cart. **This is a showcase: products are not currently for sale and orders cannot be placed.**
+A static product and brand showcase for an incense collection, built around a calm browsing experience. Explore the collection, view product details, and add items to a local cart. **This is a showcase: products are not currently for sale and orders cannot be placed.**
 
 ## What is included
 
-- A responsive React website with collection and product pages.
-- A cart and selection preview stored in the browser.
-- A Cloud Firestore product catalogue, served through an Express API. If Firestore is unavailable, the API serves the bundled catalogue instead.
-- Firestore rules that allow public product reads while denying client writes and access to other collections.
+- A responsive React 19 + Vite site deployed via **GitHub Pages** (`sugandhmaya.com`).
+- A cart and selection preview stored in browser `localStorage`.
+- A static local product catalogue (`client/src/data/catalog.js`) with zero backend, database, or API calls required.
 
 ## Run locally
 
-Requires Node.js 20+ and npm.
+Requires Node.js 22+ and npm.
 
 ```bash
-npm install
 npm install --prefix client
-npm run dev
+npm run dev:client
 ```
 
-Open `http://127.0.0.1:5176`. The development server proxies `/api` requests to Express on port 5000. The catalogue uses the showcase Firebase project by default; `FIREBASE_PROJECT_ID` can optionally select another project with the same catalogue structure and rules. No Firebase service-account key is needed for public catalogue reads.
+Open `http://127.0.0.1:5176`.
 
 ## Checks
 
 ```bash
 npm run check       # frontend lint and production build
-npm run check:api   # live Firestore catalogue and blocked-order smoke test
 ```
-
-The API smoke test requires an internet connection to Firestore.
 
 ## Project structure
 
 ```text
-client/                 React application and media
-server/data/catalog.js  Local catalogue fallback
-server/services/        Firestore catalogue integration
-server.js               Express API and static serving
-api/index.js            Vercel serverless entry point
-firestore.rules         Catalogue access rules
-docs/                   Database and deployment notes
+client/                    React application, media, and static catalogue
+client/src/data/catalog.js Authoritative showcase product catalogue
+client/public/CNAME        Custom domain binding for GitHub Pages
+.github/workflows/         CI and GitHub Pages deployment workflows
+docs/                      Catalogue and deployment notes
+server/                    Archived legacy Express API (kept for reference only)
 ```
 
-See [database setup](docs/DATABASE.md) and [deployment](docs/DEPLOYMENT.md). The current Express API requires a server-capable host; GitHub Pages cannot run it by itself.
+See [catalogue notes](docs/DATABASE.md) and [deployment](docs/DEPLOYMENT.md).
 
 ## License
 

@@ -1,7 +1,15 @@
 # Deployment
 
-The React showcase and Express catalogue API run on Vercel using `vercel.json`. GitHub Pages alone does not run the Express API. `FIREBASE_PROJECT_ID` is optional and defaults to `sugandhmaya-kuber`; it is not a secret. Catalogue reads do not need server credentials.
+Sugandhmaya deploys automatically to **GitHub Pages** via [`.github/workflows/pages.yml`](../.github/workflows/pages.yml) on every push to `main`.
 
-Orders and verification emails are disabled. Do not expose service-account credentials in frontend code. See [database documentation](DATABASE.md) for rules and migration details.
+## Setup
 
-Run `npm run check` and `npm run check:api` before deployment.
+1. In GitHub repo settings → **Pages**, set **Source** to **GitHub Actions**.
+2. Point DNS for `sugandhmaya.com` (and `www` CNAME) to GitHub Pages:
+   - `A` records for `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - `CNAME` record for `www`: `kuberbassi.github.io`
+3. Enable **Enforce HTTPS** once DNS propagates.
+
+The workflow copies `client/dist/index.html` to `client/dist/404.html` so direct refreshes on routes like `/shop` or `/product/rose` resolve properly.
+
+Vercel (`vercel.json`) and Cloud Firestore (`sugandhmaya-kuber`) are no longer used. Run `npm run check` before pushing.

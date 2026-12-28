@@ -1,7 +1,10 @@
-# Catalogue database
+# Catalogue Data
 
-The showcase reads the `products` collection in Cloud Firestore project `sugandhmaya-kuber` (Mumbai, `asia-south1`). The server uses public REST reads. Security rules in `firestore.rules` allow public reads of products and deny client writes and all other access. No service account key is needed to serve the catalogue.
+Sugandhmaya is a pure static showcase with **no active database or Firebase project**.
 
-Orders are disabled. Product documents retain their original IDs, variants, descriptions, images and display order.
+- The live frontend reads directly from [`client/src/data/catalog.js`](../client/src/data/catalog.js) (instant load, zero network requests).
+- The archived backend fallback copy lives at [`server/data/catalog.js`](../server/data/catalog.js) for reference.
+- The legacy Cloud Firestore project (`sugandhmaya-kuber`) has been retired and shut down.
+- Orders and email verification remain disabled on the showcase.
 
-The server falls back to the bundled catalogue if Firestore is unavailable. Manage catalogue updates through authenticated Firebase tooling, and deploy rule changes using `firebase deploy --only firestore:rules --project sugandhmaya-kuber`.
+To add, edit, or reorder products, update `client/src/data/catalog.js` and push to `main` — GitHub Pages rebuilds and deploys automatically.

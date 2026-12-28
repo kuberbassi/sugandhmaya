@@ -1,48 +1,12 @@
 
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import { useState, useEffect, useMemo, useCallback } from 'react';
 import { ShopContext } from './ContextStore';
-const PRODUCT_CACHE_KEY = 'sugandhmaya-products-v1';
-const PRODUCT_CACHE_TTL = 30 * 60 * 1000;
-let productsRequest;
-
-const fetchWithRetry = async (url, retries = 3, delay = 1000) => {
-    for (let i = 0; i < retries; i++) {
-        try {
-            const response = await fetch(url);
-            if (response.ok) return await response.json();
-        } catch (err) {
-            if (i === retries - 1) throw err;
-        }
-        await new Promise(res => setTimeout(res, delay * (i + 1)));
-    }
-    throw new Error('Products request failed after retries');
-};
-
-const requestProducts = () => {
-    if (!productsRequest) {
-        productsRequest = fetchWithRetry('/api/products').catch(error => {
-            productsRequest = undefined;
-            throw error;
-        });
-    }
-    return productsRequest;
-};
-
-const getCachedProducts = () => {
-    try {
-        const cached = JSON.parse(localStorage.getItem(PRODUCT_CACHE_KEY));
-        return cached?.products?.length && Date.now() - cached.savedAt < PRODUCT_CACHE_TTL
-            ? cached.products
-            : [];
-    } catch {
-        return [];
-    }
-};
+import catalogProducts from '../data/catalog';
 
 export const ShopProvider = ({ children }) => {
-    const [products, setProducts] = useState(getCachedProducts);
-    const [productsStatus, setProductsStatus] = useState(products.length ? 'ready' : 'loading');
-    const [productsError, setProductsError] = useState('');
+    const [products] = useState(catalogProducts);
+    const productsStatus = 'ready';
+    const productsError = '';
     const [cart, setCart] = useState(() => {
         try {
             const saved = JSON.parse(localStorage.getItem('cart'));
@@ -52,27 +16,6 @@ export const ShopProvider = ({ children }) => {
         }
     });
     const [isCartOpen, setIsCartOpen] = useState(false);
-
-    // Fetch products
-    useEffect(() => {
-        const fetchProducts = async () => {
-            try {
-                const nextProducts = await requestProducts();
-                setProducts(nextProducts);
-                setProductsStatus('ready');
-                setProductsError('');
-                localStorage.setItem(PRODUCT_CACHE_KEY, JSON.stringify({
-                    products: nextProducts,
-                    savedAt: Date.now()
-                }));
-            } catch (error) {
-                console.error("Failed to fetch products", error);
-                setProductsStatus(current => current === 'ready' ? 'ready' : 'error');
-                setProductsError('We could not load the collection. Please refresh and try again.');
-            }
-        };
-        fetchProducts();
-    }, []);
 
     // Update cart totals and localStorage
     useEffect(() => {

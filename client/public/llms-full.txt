@@ -1,0 +1,33 @@
+# Sugandhmaya — Full Project Reference
+
+Canonical URL: https://kuberbassi.github.io/sugandhmaya/
+Source repository: https://github.com/kuberbassi/sugandhmaya
+License: AGPL-3.0-only
+
+## Overview
+
+Sugandhmaya ("The Art of Modern Ritual") is a static product and brand showcase for a handcrafted Indian incense collection. Visitors can browse the collection, inspect individual fragrances/products, and preview a shopping cart stored locally in browser `localStorage`.
+
+**Important status:** Sugandhmaya is strictly a frontend showcase. Products are not currently for sale, orders cannot be placed, and legacy backend/email/database integrations are closed.
+
+## Architecture
+
+- **Frontend (`client/`)**: React 19 + Vite static single-page application using DM Sans and Playfair Display typography and optimized WebP imagery (`client/public/media/`).
+- **Catalogue (`client/src/data/catalog.js`)**: Authoritative static product dataset compiled directly into the client bundle.
+- **State**: Cart preview persists only in the visitor's browser `localStorage`.
+- **Hosting & CI**: Deployed to GitHub Pages via `.github/workflows/pages.yml`, with lint and production build verification in `.github/workflows/ci.yml`.
+- **Archived Server (`server/`)**: Inactive legacy Express API kept solely for historical reference.
+
+## Public Routes
+
+- `/` — Brand showcase home
+- `/shop` — Full collection grid
+- `/product/:id` — Individual product detail page
+- `/privacy-policy` — Privacy policy
+
+## About the Creator
+
+Built by **Kuber Bassi**, an independent software developer and music producer based in New Delhi, India.
+- Portfolio: https://kuberbassi.com
+- GitHub: https://github.com/kuberbassi
+- Email: me@kuberbassi.com

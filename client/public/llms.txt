@@ -1,0 +1,18 @@
+# Sugandhmaya
+
+> Sugandhmaya is a static brand and product showcase for handcrafted Indian incense ("The Art of Modern Ritual"), built with React 19 and Vite and hosted on GitHub Pages by Kuber Bassi. It is a showcase site only — products are not currently for sale and no backend, database, or email service is active.
+
+## Official Links
+- Live Showcase: https://kuberbassi.github.io/sugandhmaya/
+- Full LLM Summary: https://kuberbassi.github.io/sugandhmaya/llms-full.txt
+- Source Repository: https://github.com/kuberbassi/sugandhmaya
+- Creator Website: https://kuberbassi.com
+
+## Highlights
+- Responsive React 19 + Vite storefront showcase with collection browsing, product detail pages, and a local `localStorage` cart preview.
+- Zero runtime backend, database, or mailing dependencies; product data lives in `client/src/data/catalog.js`.
+- Deployed automatically via GitHub Actions to GitHub Pages.
+
+## About the Creator
+Designed and built by **Kuber Bassi** (New Delhi, India) · [kuberbassi.com](https://kuberbassi.com) · [me@kuberbassi.com](mailto:me@kuberbassi.com).
+- License: AGPL-3.0-only

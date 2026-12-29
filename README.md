@@ -1,14 +1,47 @@
-# Sugandhmaya
+<div align="center">
+  <h1>Sugandhmaya</h1>
+  <p><strong>The Art of Modern Ritual</strong></p>
+  <p>A static brand and product showcase for handcrafted Indian incense, built with React 19 and Vite and deployed via GitHub Pages.</p>
+  <p>
+    <a href="https://kuberbassi.github.io/sugandhmaya/">Live Showcase</a> ·
+    <a href="LICENSE.md">AGPL-3.0-only</a> ·
+    <a href="docs/DEPLOYMENT.md">Deployment</a>
+  </p>
+</div>
 
-A static product and brand showcase for an incense collection, built around a calm browsing experience. Explore the collection, view product details, and add items to a local cart. **This is a showcase: products are not currently for sale and orders cannot be placed.**
+> **Showcase notice:** Products are not currently for sale. Checkout, mailing, and database services are closed; the cart runs locally in browser `localStorage`.
 
-## What is included
+## Highlights
 
-- A responsive React 19 + Vite site deployed via **GitHub Pages** (`https://kuberbassi.github.io/sugandhmaya/`).
-- A cart and selection preview stored in browser `localStorage`.
-- A static local product catalogue (`client/src/data/catalog.js`) with zero backend, database, or API calls required.
+- **Calm editorial storefront** — curated home showcase, full shop browsing, detailed product pages, and responsive layouts.
+- **Zero-backend architecture** — powered by a static local catalogue (`client/src/data/catalog.js`) with no runtime API, database, or email calls.
+- **Local cart preview** — add/update/remove items using browser `localStorage`.
+- **Automated deployment** — CI lint/build checks and automatic deployment to GitHub Pages via `.github/workflows/`.
 
-## Run locally
+## Architecture
+
+```mermaid
+flowchart LR
+  SRC["Static Product Catalogue\n(client/src/data/catalog.js)"] --> APP["React 19 + Vite SPA\n(client/src/)"]
+  APP <--> LS[("Browser localStorage\n(Local Cart Preview)")]
+  MEDIA["Static Brand & Product Media\n(client/public/media/)"] --> APP
+  CI["GitHub Actions\n(ci.yml + pages.yml)"] --> GH["GitHub Pages\n(kuberbassi.github.io/sugandhmaya/)"]
+  APP --> CI
+```
+
+## Project Structure
+
+```text
+client/                    React 19 + Vite showcase app
+client/src/data/catalog.js Authoritative static product catalogue
+client/public/media/       Optimized WebP brand and product imagery
+client/public/             robots.txt, sitemap.xml, llms.txt, llms-full.txt
+.github/workflows/         CI (ci.yml) and GitHub Pages deploy (pages.yml)
+docs/                      Catalogue (DATABASE.md) and deployment (DEPLOYMENT.md) notes
+server/                    Archived legacy Express API (inactive, reference only)
+```
+
+## Run Locally
 
 Requires Node.js 22+ and npm.
 
@@ -25,18 +58,10 @@ Open `http://127.0.0.1:5176`.
 npm run check       # frontend lint and production build
 ```
 
-## Project structure
-
-```text
-client/                    React application, media, and static catalogue
-client/src/data/catalog.js Authoritative showcase product catalogue
-.github/workflows/         CI and GitHub Pages deployment workflows
-docs/                      Catalogue and deployment notes
-server/                    Archived legacy Express API (kept for reference only)
-```
-
-See [catalogue notes](docs/DATABASE.md) and [deployment](docs/DEPLOYMENT.md).
-
 ## License
 
-The source is licensed under [AGPL-3.0-only](LICENSE.md). Third-party assets retain their own licenses.
+Licensed under **[AGPL-3.0-only](LICENSE.md)**. Third-party brand and media assets retain their own rights.
+
+## Author
+
+Built by **Kuber Bassi** · [kuberbassi.com](https://kuberbassi.com) · [me@kuberbassi.com](mailto:me@kuberbassi.com)

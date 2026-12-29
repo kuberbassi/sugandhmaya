@@ -17,3 +17,10 @@ server/data/orders.local.json
 npm-debug.log*
 .DS_Store
 Thumbs.db
+
+# Local AI agent instructions & skills
+AGENTS.md
+AGENT.md
+CLAUDE.md
+.agents/
+.claude/
